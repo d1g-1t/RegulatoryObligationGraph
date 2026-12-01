@@ -1,0 +1,27 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+.coverage
+htmlcov/
+*.egg-info/
+.env
+celerybeat-schedule*
+
+# --- gradual-push security block (do not remove) ---
+.env
+.env.*
+*.env
+!.env.example
+!.env.*.example
+secrets/
+prompts/
+acts/
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
