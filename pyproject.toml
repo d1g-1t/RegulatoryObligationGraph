@@ -1,0 +1,64 @@
+[project]
+name = "regulatory-obligation-graph"
+version = "1.0.0"
+description = "Граф обязательных требований: изменения НПА, вступление в силу, сроки исполнения и покрытие контролями по праву РФ"
+readme = "README.md"
+requires-python = ">=3.13"
+license = "MIT"
+dependencies = [
+  "fastapi>=0.143",
+  "uvicorn[standard]>=0.54",
+  "pydantic[email]>=2.14",
+  "pydantic-settings>=2.16",
+  "sqlalchemy[asyncio]>=2.1",
+  "asyncpg>=0.32",
+  "alembic>=1.20",
+  "redis>=6.4",
+  "celery[redis]>=5.6",
+  "networkx>=3.7",
+  "pyseto>=1.10",
+  "bcrypt>=5.0",
+  "structlog>=26.1",
+]
+
+[dependency-groups]
+dev = [
+  "pytest>=9.1",
+  "pytest-asyncio>=1.4",
+  "pytest-cov>=7.1",
+  "hypothesis>=6.170",
+  "httpx>=0.28",
+  "ruff>=0.17",
+]
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/obligation_graph"]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 120
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "BLE", "RUF", "ASYNC", "PT"]
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+markers = ["integration: требует PostgreSQL и Redis (ROG_TEST_DATABASE_URL, ROG_TEST_REDIS_URL)"]
+
+[tool.coverage.run]
+source = ["obligation_graph"]
+concurrency = ["greenlet", "thread"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
